@@ -156,6 +156,34 @@
     });
   });
 
+  /* Ana sayfa "Bu göçükler sonra ne oldu?": her kart kendi aracının öncesi/sonrası karşılaştırmasını açar */
+  $$(".teaser[data-after]").forEach(function (t) {
+    t.addEventListener("click", function (e) {
+      e.preventDefault();
+      var box = document.createElement("div"); box.className = "lightbox";
+      box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", t.dataset.label);
+      var close = document.createElement("button"); close.className = "lightbox-close";
+      close.setAttribute("aria-label", "Büyük görüntüyü kapat"); close.innerHTML = closeIcon;
+      var content = document.createElement("div"); content.className = "lightbox-content";
+      var cmp = document.createElement("div"); cmp.className = "comparison is-wide"; cmp.style.setProperty("--position", "50%");
+      cmp.innerHTML = '<img src="' + t.dataset.after + '" alt="' + t.dataset.label + ', onarım sonrası">' +
+        '<div class="comparison-before"><img src="' + t.dataset.before + '" alt="' + t.dataset.label + ', onarım öncesi"></div>' +
+        '<span class="comparison-tag before">ÖNCESİ</span><span class="comparison-tag after">SONRASI</span>' +
+        '<div class="comparison-handle"><span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5"></path><path d="m15 7 5 5-5 5"></path></svg></span></div>' +
+        '<input type="range" min="0" max="100" value="50" aria-label="' + t.dataset.label + ' karşılaştırma oranı">';
+      content.appendChild(cmp); bindComparison(cmp);
+      var more = document.createElement("a"); more.href = "galeri.html"; more.className = "lightbox-more"; more.textContent = "Tüm uygulamaları gör →";
+      content.appendChild(more);
+      box.appendChild(close); box.appendChild(content); document.body.appendChild(box);
+      var prev = document.body.style.overflow; document.body.style.overflow = "hidden"; close.focus();
+      function shut() { box.remove(); document.body.style.overflow = prev; document.removeEventListener("keydown", key); t.focus(); }
+      function key(ev) { if (ev.key === "Escape") shut(); }
+      document.addEventListener("keydown", key);
+      close.addEventListener("click", shut);
+      box.addEventListener("click", function (ev) { if (ev.target === box || ev.target === content) shut(); });
+    });
+  });
+
   /* WhatsApp formu */
   $$("form.form-grid").forEach(function (form) {
     var training = !form.querySelector("[name=car]"), files = [];

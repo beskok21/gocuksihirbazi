@@ -1338,3 +1338,4 @@
 .photo-item img { width: 100%; height: auto; border-radius: 6px; }
 .lightbox-photo { max-width: 100%; max-height: 86vh; width: auto; height: auto; border-radius: 6px; }
 .service-image img[src$="019-sonrasi.webp"] { object-position: 50% 45%; }
+.lightbox-more { display: block; width: fit-content; margin: 14px auto 0; color: var(--inverse-foreground); font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
