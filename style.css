@@ -1326,3 +1326,15 @@
   .hero::before { background: linear-gradient(90deg, oklch(0.12 0.005 260) 0%, oklch(0.12 0.005 260) 50%, oklch(0.12 0.005 260 / 0.12) 75%, oklch(0.12 0.005 260 / 0.08) 100%); }
   .hero::before { z-index: -2; }
 }
+
+/* Kart fotoğraflarında önemli kısım görünsün */
+.service-image img[src$="kaporta/ana.webp"] { object-position: 50% 58%; }
+.service-image img[src$="ppf/ana.webp"] { object-position: 50% 68%; }
+/* Video tuşsuz: dokunmayla durmaz */
+.work-video { pointer-events: none; }
+/* Hizmet sayfası fotoğraf ızgarası: fotoğraflar kırpılmadan dizilir */
+.photo-grid { columns: 2; column-gap: 12px; margin-block: 18px 36px; }
+.photo-item { display: block; break-inside: avoid; margin-bottom: 12px; cursor: zoom-in; }
+.photo-item img { width: 100%; height: auto; border-radius: 6px; }
+.lightbox-photo { max-width: 100%; max-height: 86vh; width: auto; height: auto; border-radius: 6px; }
+.service-image img[src$="019-sonrasi.webp"] { object-position: 50% 45%; }

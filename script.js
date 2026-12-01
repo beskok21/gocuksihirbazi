@@ -127,17 +127,34 @@
     });
   }
 
-  /* Atölye videosu: görünür olunca oynar, çıkınca durur */
+  /* Atölye videosu: tuşsuz, sessiz, sonsuz döngü. Tarayıcı otomatik oynatmayı engellerse ilk dokunuşta başlar */
   var vid = $(".work-video");
-  if (vid && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var userPaused = false, autoPausing = false;
-    vid.addEventListener("pause", function () { if (!autoPausing) userPaused = true; autoPausing = false; });
-    vid.addEventListener("play", function () { userPaused = false; });
-    new IntersectionObserver(function (e) {
-      if (e[0].isIntersecting) { if (!userPaused) { var p = vid.play(); if (p) p.catch(function () {}); } }
-      else if (!vid.paused) { autoPausing = true; vid.pause(); }
-    }, { threshold: 0.35 }).observe(vid);
+  if (vid) {
+    var playVid = function () { if (vid.paused) { vid.muted = true; var p = vid.play(); if (p) p.catch(function () {}); } };
+    playVid();
+    vid.addEventListener("pause", function () { if (!document.hidden) setTimeout(playVid, 200); });
+    ["touchstart", "click", "scroll"].forEach(function (ev) { window.addEventListener(ev, playVid, { passive: true }); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) playVid(); });
   }
+
+  /* Hizmet sayfası fotoğrafları: dokununca büyür */
+  $$(".photo-item").forEach(function (item) {
+    item.addEventListener("click", function (e) {
+      e.preventDefault();
+      var box = document.createElement("div"); box.className = "lightbox";
+      box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Büyük görüntü");
+      var close = document.createElement("button"); close.className = "lightbox-close";
+      close.setAttribute("aria-label", "Büyük görüntüyü kapat"); close.innerHTML = closeIcon;
+      var img = document.createElement("img"); img.className = "lightbox-photo"; img.src = item.href; img.alt = $("img", item).alt;
+      box.appendChild(close); box.appendChild(img); document.body.appendChild(box);
+      var prev = document.body.style.overflow; document.body.style.overflow = "hidden"; close.focus();
+      function shut() { box.remove(); document.body.style.overflow = prev; document.removeEventListener("keydown", key); item.focus(); }
+      function key(ev) { if (ev.key === "Escape") shut(); }
+      document.addEventListener("keydown", key);
+      close.addEventListener("click", shut);
+      box.addEventListener("click", function (ev) { if (ev.target === box) shut(); });
+    });
+  });
 
   /* WhatsApp formu */
   $$("form.form-grid").forEach(function (form) {
