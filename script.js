@@ -90,41 +90,39 @@
     }); });
   }
 
-  /* Galeri sayfası filtreleri + büyüt */
-  var bar = $(".filter-bar");
-  if (bar) {
-    var sels = $$("select", bar), count = $("span", bar), arts = $$(".gallery-grid article");
-    var empty = document.createElement("p"); empty.className = "text-sm text-muted-foreground";
-    empty.textContent = "Bu seçime uygun uygulama bulunamadı."; empty.hidden = true;
-    $(".gallery-grid").after(empty);
-    function apply() {
+  /* Galeri sayfası: büyüt + "Daha fazla göster" */
+  var grid = $(".gallery-grid");
+  if (grid) {
+    var arts = $$("article", grid), more = $(".gallery-more"), units = 0, STEP = 9, limit = STEP;
+    /* Geniş kart 2, dikey kart 1 yer kaplar: her adım 3 tam satır (yaklaşık 8 görsel) açar */
+    var ends = arts.map(function (a) { units += a.classList.contains("wide") ? 2 : 1; return units; });
+    function reveal() {
       var n = 0;
-      arts.forEach(function (a) {
-        var g = D.gallery.filter(function (x) { return x.title === $("h2", a).textContent.trim(); })[0] || {};
-        var ok = (sels[0].value === "Tümü" || g.type === sels[0].value) && (sels[1].value === "Tümü" || g.brand === sels[1].value);
-        a.style.display = ok ? "" : "none"; if (ok) n++;
-      });
-      count.textContent = n + " uygulama"; empty.hidden = n > 0;
+      arts.forEach(function (a, i) { a.hidden = ends[i] > limit; if (!a.hidden) n++; });
+      $(".gallery-count", more).textContent = n + " / " + arts.length + " uygulama";
+      $("button", more).hidden = n === arts.length;
     }
-    sels.forEach(function (s) { s.addEventListener("change", apply); });
+    if (more) {
+      more.hidden = false; reveal();
+      $("button", more).addEventListener("click", function () { limit += STEP; reveal(); });
+    }
     arts.forEach(function (a) {
       var btn = $(".gallery-meta button", a); if (!btn) return;
       btn.addEventListener("click", function () {
         var box = document.createElement("div"); box.className = "lightbox";
-        box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+        box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Büyük görüntü");
         var close = document.createElement("button"); close.className = "lightbox-close";
         close.setAttribute("aria-label", "Büyük görüntüyü kapat"); close.innerHTML = closeIcon;
         var content = document.createElement("div"); content.className = "lightbox-content";
-        var cmp = $(".comparison", a).cloneNode(true); content.appendChild(cmp); bindComparison(cmp);
-        var p = document.createElement("p"); p.className = "mt-4 text-sm text-inverse-foreground";
-        p.textContent = $("h2", a).textContent; content.appendChild(p);
+        var cmp = $(".comparison", a).cloneNode(true); if (a.classList.contains("wide")) cmp.classList.add("is-wide");
+        content.appendChild(cmp); bindComparison(cmp);
         box.appendChild(close); box.appendChild(content); document.body.appendChild(box);
         var prev = document.body.style.overflow; document.body.style.overflow = "hidden"; close.focus();
         function shut() { box.remove(); document.body.style.overflow = prev; document.removeEventListener("keydown", key); btn.focus(); }
         function key(e) { if (e.key === "Escape") shut(); }
         document.addEventListener("keydown", key);
         close.addEventListener("click", shut);
-        box.addEventListener("click", function (e) { if (e.target === box) shut(); });
+        box.addEventListener("click", function (e) { if (e.target === box || e.target === content) shut(); });
       });
     });
   }

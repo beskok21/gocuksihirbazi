@@ -1233,3 +1233,68 @@
 .teaser-text { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 48px 16px 16px; background: linear-gradient(transparent, oklch(0.12 0.005 260 / 0.95)); font-size: 15px; }
 .teaser-text em { font-style: normal; font-size: 12px; font-weight: 750; padding: 9px 12px; border-radius: 4px; background: var(--primary); white-space: nowrap; }
 @media (max-width: 850px) { .teaser-grid { grid-template-columns: 1fr; } .teaser img { aspect-ratio: 4 / 3; } }
+
+/* Instagram / Facebook logo linkleri */
+.top-social, .footer-social, .contact-social { display: flex; align-items: center; }
+.top-social { gap: 10px; }
+.top-social img { width: 22px; height: 22px; }
+.footer-social { gap: 12px; }
+.footer-social img { width: 34px; height: 34px; }
+.contact-social { gap: 14px; margin-top: 24px; }
+.contact-social img { width: 40px; height: 40px; }
+.top-social a, .footer-social a, .contact-social a { display: block; line-height: 0; transition: transform 0.2s; }
+.top-social a:hover, .footer-social a:hover, .contact-social a:hover { transform: translateY(-2px); }
+
+/* Öncesi–sonrası galeri */
+.gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 26px 22px; }
+.gallery-grid article { display: flex; flex-direction: column; }
+.gallery-grid article[hidden], .gallery-more[hidden] { display: none; }
+.gallery-grid .comparison { aspect-ratio: 2 / 3; }
+.gallery-grid article.wide { grid-column: span 2; }
+.gallery-grid article.wide .comparison { aspect-ratio: auto; flex: 1; }
+.gallery-grid article.wide .comparison img { position: absolute; inset: 0px; }
+.gallery-grid .comparison input, .lightbox .comparison input { touch-action: pan-y; }
+.gallery-grid .comparison-tag { top: 12px; }
+.gallery-grid .comparison-tag.before { left: 12px; }
+.gallery-grid .comparison-tag.after { right: 12px; }
+.gallery-grid .gallery-meta { justify-content: flex-end; margin-top: 4px; }
+.gallery-more { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 36px; }
+.gallery-more-btn { border: 1px solid var(--foreground); border-radius: 999px; background: none; color: var(--foreground); font-size: 12px; font-weight: 750; padding: 9px 22px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.gallery-more-btn:hover { background: var(--foreground); color: var(--background); }
+.gallery-count { font-size: 11px; color: var(--muted-foreground); }
+.lightbox .comparison { aspect-ratio: 2 / 3; width: min(100%, calc(75vh * 2 / 3)); max-height: none; margin-inline: auto; }
+.lightbox .comparison.is-wide { aspect-ratio: 4 / 3; width: min(100%, calc(75vh * 4 / 3)); }
+.lightbox .comparison img { position: absolute; inset: 0px; }
+.lightbox-content p { text-align: center; }
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 18px 14px; }
+  .gallery-grid article.wide .comparison { aspect-ratio: 4 / 3; flex: none; }
+}
+@media (max-width: 600px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-grid article.wide { grid-column: auto; }
+}
+/* Galeri: telefonda daha kısa kart, yan çevrilmiş telefonda 3 sütun, dokunmaya uygun butonlar */
+@media (max-width: 900px) {
+  .gallery-grid .gallery-meta button { height: 40px; font-size: 13px; }
+  .gallery-more-btn { min-height: 44px; font-size: 13px; padding-inline: 28px; }
+  .gallery-count { font-size: 12px; }
+  .lightbox-close { top: 8px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; }
+}
+@media (max-width: 600px) {
+  .gallery-grid .comparison { aspect-ratio: 3 / 4; }
+  .gallery-grid article.wide .comparison { aspect-ratio: 4 / 3; }
+  .gallery-grid .comparison-tag { top: 10px; padding: 6px 10px; }
+  .lightbox .comparison { width: min(100%, calc(78svh * 2 / 3)); }
+  .lightbox .comparison.is-wide { width: 100%; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+  .gallery-grid article.wide { grid-column: span 2; }
+  .gallery-grid article.wide .comparison { aspect-ratio: auto; flex: 1; }
+  .gallery-grid .comparison-tag { top: 8px; padding: 5px 8px; }
+  .gallery-grid .comparison-tag.before { left: 8px; }
+  .gallery-grid .comparison-tag.after { right: 8px; }
+  .lightbox .comparison { width: min(100%, calc(82vh * 2 / 3)); }
+  .lightbox .comparison.is-wide { width: min(100%, calc(82vh * 4 / 3)); }
+}

@@ -1,32 +1,11 @@
 window.GOCUK = {
  "gallery": [
   {
-   "title": "Kapı panelinde göçük onarımı",
-   "type": "Kapı göçüğü",
-   "brand": "Marka belirtilmemiş",
-   "before": "assets/pdr-uygulama-2.webp",
-   "after": "assets/pdr-uygulama-3.webp"
-  },
-  {
-   "title": "Kaputta boyasız göçük düzeltme",
-   "type": "Kaput göçüğü",
-   "brand": "Marka belirtilmemiş",
-   "before": "assets/pdr-uygulama-12.webp",
-   "after": "assets/pdr-uygulama-13.webp"
-  },
-  {
    "title": "Transporter bagaj kapağında göçük onarımı",
    "type": "Bagaj kapağı göçüğü",
    "brand": "Volkswagen Transporter",
    "before": "assets/transporter-bagaj-oncesi.webp",
    "after": "assets/transporter-bagaj-sonrasi.webp"
-  },
-  {
-   "title": "Panel üzerinde PDR uygulaması",
-   "type": "Panel göçüğü",
-   "brand": "Marka belirtilmemiş",
-   "before": "assets/pdr-uygulama-8.webp",
-   "after": "assets/pdr-uygulama-9.webp"
   },
   {
    "title": "Tesla bagaj kapağında göçük onarımı",
