@@ -127,6 +127,18 @@
     });
   }
 
+  /* Atölye videosu: görünür olunca oynar, çıkınca durur */
+  var vid = $(".work-video");
+  if (vid && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var userPaused = false, autoPausing = false;
+    vid.addEventListener("pause", function () { if (!autoPausing) userPaused = true; autoPausing = false; });
+    vid.addEventListener("play", function () { userPaused = false; });
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { if (!userPaused) { var p = vid.play(); if (p) p.catch(function () {}); } }
+      else if (!vid.paused) { autoPausing = true; vid.pause(); }
+    }, { threshold: 0.35 }).observe(vid);
+  }
+
   /* WhatsApp formu */
   $$("form.form-grid").forEach(function (form) {
     var training = !form.querySelector("[name=car]"), files = [];
