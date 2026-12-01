@@ -1199,3 +1199,27 @@
 .faq-nav a:hover { border-color: var(--primary); color: var(--primary); }
 .content-prose h2[id] { margin-top: 44px; }
 .faq-list details p a { color: var(--primary); text-decoration: underline; }
+
+.pdr-grid img.shop-photo { aspect-ratio: 4 / 3; height: auto; }
+@media (max-width: 850px) { .pdr-grid img.shop-photo { width: 100vw; max-width: 100vw; margin-inline: calc(50% - 50vw); border-radius: 0; } }
+
+/* Telefon okunabilirliği */
+@media (max-width: 600px) {
+  .top-strip { height: 32px; font-size: 11px; }
+  .brand { gap: 4px; }
+  .brand-symbol { width: 96px; }
+  .header-inner { height: 76px; }
+  .breadcrumb, .site-container .eyebrow, .hero .eyebrow { font-size: 11px; }
+  .hero-note, .hero-caption, .hero-caption *, .image-label, .comparison-tag, .gallery-thumb { font-size: 11px; }
+  .trust-item small { font-size: 12px; }
+  .content-prose p, .content-prose ul, .faq-list details p, .section-description, .service-body p { font-size: 15px; }
+  .faq-list summary { font-size: 15px; gap: 12px; }
+  .hero-description { font-size: 14px; }
+  .form-grid input, .form-grid select, .form-grid textarea { font-size: 16px; }
+  .form-notice, .form-consent, .cookie-banner p, .map-consent { font-size: 13px; }
+  .gallery-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .gallery-thumb { width: auto; }
+  .mobile-nav { max-height: calc(100vh - 110px); overflow-y: auto; font-size: 16px; }
+  .mobile-nav a { padding-block: 4px; }
+  .footer-bottom { padding-bottom: 95px; }
+}

@@ -15,11 +15,11 @@ window.GOCUK = {
    "after": "assets/pdr-uygulama-13.webp"
   },
   {
-   "title": "Yan panelde kaporta göçüğü onarımı",
-   "type": "Kaporta göçüğü",
+   "title": "Transporter bagaj kapağında göçük onarımı",
+   "type": "Bagaj kapağı göçüğü",
    "brand": "Volkswagen Transporter",
-   "before": "assets/vw-yan-panel-1.webp",
-   "after": "assets/vw-yan-panel-2.webp"
+   "before": "assets/transporter-bagaj-oncesi.webp",
+   "after": "assets/transporter-bagaj-sonrasi.webp"
   },
   {
    "title": "Panel üzerinde PDR uygulaması",
