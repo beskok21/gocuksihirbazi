@@ -18,11 +18,16 @@
 - [PPF Kaplama](https://www.gocuksihirbazi.com/ppf-kaplama.html): boya koruma filmi
 - [PDR Eğitimi](https://www.gocuksihirbazi.com/egitim.html): eğitim bilgisi
 - [Öncesi–Sonrası](https://www.gocuksihirbazi.com/galeri.html): uygulama görselleri
+- [Hizmetlerimiz](https://www.gocuksihirbazi.com/hizmetler.html): tüm hizmetlerin listesi
+- [Hakkımızda](https://www.gocuksihirbazi.com/hakkimizda.html): işletme hakkında
 - [Hizmet Bölgeleri](https://www.gocuksihirbazi.com/hizmet-bolgeleri.html): ulaşım
 - [İletişim](https://www.gocuksihirbazi.com/iletisim.html): fotoğraf gönderme ve yol tarifi
 - [Sık Sorulan Sorular](https://www.gocuksihirbazi.com/sss.html): tüm sorular
 
 ## Sık sorulan sorular
+
+### PPF kaplama nedir?
+PPF (boya koruma filmi), aracın boyalı yüzeyine uygulanan şeffaf bir koruyucu filmdir. Uygulanacak bölgeler araca ve ihtiyaca göre belirlenir. Bilgi ve fiyat için telefon ya da WhatsApp üzerinden fotoğraf gönderilebilir.
 
 ### Boyasız göçük düzeltme nedir?
 PDR, boyası sağlam panellerdeki göçükleri özel aletlerle düzelten bir yöntemdir. Uygun hasarlarda yeniden boya yapılmadan çalışılır.

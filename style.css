@@ -1340,3 +1340,7 @@
 .service-image img[src$="019-sonrasi.webp"] { object-position: 50% 45%; }
 .lightbox-more { display: block; width: fit-content; margin: 14px auto 0; color: var(--inverse-foreground); font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .service-image img[src$="plastik-parca-tamiri.webp"] { object-position: 50% 55%; }
+
+/* Yatay hizmet fotoğrafı sayfa genişliğinde durur, dikey olan dar kalır */
+.service-photo.service-photo-wide { width: 100%; max-width: 760px; }
+.service-image img[src$="hizmet/mini-onarim.webp"] { object-position: 50% 62%; }
